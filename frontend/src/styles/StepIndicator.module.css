@@ -1,0 +1,143 @@
+/* ─── StepIndicator.module.css ─────────────────────────────────────────────── */
+/* Minimal progress indicator — calm, clear, consistent */
+
+.container {
+  /* ─── Shared Tokens (match Dashboard/Onboarding) ─────────── */
+  --bg:        #fdfdfb;
+  --surface:   #ffffff;
+  --border:    #eaeaea;
+  --text:      #2d2d2d;
+  --text-muted:#7a7a7a;
+  --accent:    #f7931e;
+  --accent-soft: rgba(247, 147, 30, 0.08);
+  
+  --radius:    12px;
+  --radius-circle: 50%;
+  --font:      "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --transition: 200ms ease;
+  
+  /* ─── Layout ─────────────────────────────────────────────── */
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 12px 4px;
+  background: transparent;
+}
+
+.stepWrapper {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  position: relative;
+  min-width: 0; /* Prevent flex overflow */
+}
+
+.stepInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  z-index: 1;
+}
+
+/* ─── Circle ───────────────────────────────────────────────── */
+.circle {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-circle);
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+  flex-shrink: 0;
+}
+
+.circle.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.circle.inactive {
+  border-color: var(--border);
+  color: var(--text-muted);
+  background: var(--surface);
+}
+
+/* ─── Label ────────────────────────────────────────────────── */
+.label {
+  font-size: 11px;
+  font-weight: 500;
+  text-align: center;
+  white-space: nowrap;
+  transition: color var(--transition);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.labelActive {
+  color: var(--text);
+}
+
+.labelInactive {
+  color: var(--text-muted);
+}
+
+/* ─── Connector Line ───────────────────────────────────────── */
+.line {
+  position: absolute;
+  top: 16px; /* Vertically center with circle */
+  left: 50%;
+  right: -50%;
+  height: 2px;
+  background: var(--border);
+  transition: background var(--transition);
+  z-index: 0;
+}
+
+.lineActive {
+  background: var(--accent);
+}
+
+/* ─── Responsive: Stack on small screens ───────────────────── */
+@media (max-width: 640px) {
+  .container {
+    gap: 12px;
+    padding: 8px 4px;
+  }
+  
+  .stepWrapper {
+    flex: none;
+    width: auto;
+  }
+  
+  .circle {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+  
+  .label {
+    font-size: 10px;
+  }
+  
+  .line {
+    top: 14px;
+  }
+}
+
+/* ─── Optional: Reduced motion preference ──────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .circle,
+  .label,
+  .line {
+    transition: none;
+  }
+}
